@@ -6,9 +6,9 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="container flex flex-col justify-center items-center">
+    <div className="container flex flex-col my-5 lg:my-10 justify-center items-center">
       <header className="w-full">
-        <section className="flex justify-between items-center border mt-10 mb-20 p-5 rounded-2xl border-amber-200">
+        <section className="flex justify-between items-center border mb-20 p-5 rounded-2xl border-amber-200">
           <Image
             src="/images/logo.svg"
             alt="Extensions Manager logo"
@@ -17,12 +17,12 @@ export default function Home() {
           />
           <ThemeToggle />
         </section>
-        <section className="flex justify-between items-center">
+        <section className="flex flex-col gap-5 lg:flex-row justify-center lg:justify-between items-center">
           <h1>Extensions List</h1>
           <FilterTabs />
         </section>
       </header>
-      <main className="grid grid-cols-3 gap-2.5 my-10 ">
+      <main className="grid lg:grid-cols-3 gap-4 lg:gap-2.5 mt-10 ">
         {data.map((extension) => (
           <ExtensionCard key={extension.id} extension={extension} />
         ))}
