@@ -12,7 +12,7 @@ interface ExtensionCardProps {
 
 export default function ExtensionCard({ extension }: ExtensionCardProps) {
   return (
-    <section className="flex flex-col max-w justify-between rounded-2xl border border-amber-300 p-3 m-0">
+    <section className="bg-surface hover:bg-surface-hover flex flex-col max-w-sm justify-between rounded-2xl border-2 border-border-subtle p-3 m-0">
       <div className="flex gap-5">
         <div>
           <img src={extension.logo} alt={extension.name} />
