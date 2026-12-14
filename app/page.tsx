@@ -6,8 +6,8 @@ import Image from "next/image";
 export default function Home() {
   return (
     <div className="container flex flex-col justify-center items-center">
-      <header className="">
-        <section>
+      <header className="w-full">
+        <section className="flex justify-between items-center border mt-10 mb-20 p-5 rounded-2xl border-amber-200">
           <Image
             src="/images/logo.svg"
             alt="Extensions Manager logo"
