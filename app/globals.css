@@ -5,6 +5,15 @@
   --foreground: #171717;
 }
 
+body {
+  display: grid;
+  grid-template-columns: 2rem 1fr 2rem;
+}
+
+.container {
+  grid-column: 2;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
