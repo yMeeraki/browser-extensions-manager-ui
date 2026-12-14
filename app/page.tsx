@@ -18,11 +18,11 @@ export default function Home() {
           <ThemeToggle />
         </section>
         <section className="flex flex-col gap-5 lg:flex-row justify-center lg:justify-between items-center">
-          <h1>Extensions List</h1>
+          <h1 className="text-2xl font-bold">Extensions List</h1>
           <FilterTabs />
         </section>
       </header>
-      <main className="grid lg:grid-cols-3 gap-4 lg:gap-2.5 mt-10 min-h-screen">
+      <main className="grid lg:grid-cols-3 gap-4 lg:gap-2.5 mt-10 min-h-screen auto-rows-[minmax(200px,auto)]">
         {data.map((extension) => (
           <ExtensionCard key={extension.id} extension={extension} />
         ))}

@@ -19,13 +19,12 @@
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
-  --color-border-subtle: var(--border-subtle);
+  --color-subtle: var(--subtle);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-noto-sans), sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,7 +33,7 @@
     --background: linear-gradient(180deg, #040918 0%, #091540 100%);
     --surface: hsl(226, 25%, 17%); /* Neutral 800 */
     --surface-hover: hsl(225, 23%, 24%); /* Neutral 700 */
-    --border-subtle: hsl(225, 23%, 24%); /* Neutral 700 */
+    --subtle: hsl(225, 23%, 24%); /* Neutral 700 */
 
     /* Text Colors (Dark Mode) */
     --foreground: hsl(200, 60%, 99%); /* Neutral 0 */
@@ -57,7 +56,7 @@ body {
 
 @media (min-width: 1024px) {
   body {
-    grid-template-columns: 12rem 1fr 12rem;
+    grid-template-columns: 5rem 1fr 5rem;
   }
 }
 

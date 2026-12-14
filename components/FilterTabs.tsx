@@ -9,7 +9,7 @@ export default function FilterTabs() {
       {tabs.map((tab) => {
         return <button 
         key={tab.value}
-        className="px-4 py-1.5 rounded-full border border-amber-100 "
+        className="px-4 py-1.5 rounded-full border font-medium border-amber-100 "
         >
             {tab.label}
         </button>;
