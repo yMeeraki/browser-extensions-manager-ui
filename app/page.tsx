@@ -1,9 +1,12 @@
-import Image from "next/image";
+import ExtensionCard from "@/components/ExtensionCard";
+import data from "@/data/extensions.json";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      hi
-    </div>
+    <main className="grid grid-cols-3 gap-2.5">
+      {data.map((extension) => (
+        <ExtensionCard key={extension.id} extension={extension} />
+      ))}
+    </main>
   );
 }
