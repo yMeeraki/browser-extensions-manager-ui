@@ -10,10 +10,10 @@
   /* Text Colors (Light Mode) */
   --foreground: hsl(227, 75%, 14%); /* Neutral 900 */
   --muted-foreground: hsl(226, 11%, 37%); /* Neutral 600 */
+  --selected-text: hsl(200, 60%, 99%);
 
   /* Brand Accent (Red) */
   --accent: hsl(3, 71%, 56%); /* Red 500 */
-  --accent-hover: hsl(3, 77%, 44%); /* Red 700 */
 }
 
 @theme inline {
@@ -21,9 +21,9 @@
   --color-surface-hover: var(--surface-hover);
   --color-subtle: var(--subtle);
   --color-foreground: var(--foreground);
+  --color-selected: var(--selected-text);
   --color-muted: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
   --font-sans: var(--font-noto-sans), sans-serif;
 }
 
@@ -38,10 +38,10 @@
     /* Text Colors (Dark Mode) */
     --foreground: hsl(200, 60%, 99%); /* Neutral 0 */
     --muted-foreground: hsl(0, 0%, 78%); /* Neutral 300 */
+    --selected-text: hsl(227, 75%, 14%);
 
     /* Brand Accent (Red) */
     --accent: hsl(3, 86%, 64%); /* Red 400 */
-    --accent-hover: hsl(3, 71%, 56%); /* Red 500 */
   }
 }
 
