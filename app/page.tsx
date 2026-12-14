@@ -22,7 +22,7 @@ export default function Home() {
           <FilterTabs />
         </section>
       </header>
-      <main className="grid lg:grid-cols-3 gap-4 lg:gap-2.5 mt-10 ">
+      <main className="grid lg:grid-cols-3 gap-4 lg:gap-2.5 mt-10 min-h-screen">
         {data.map((extension) => (
           <ExtensionCard key={extension.id} extension={extension} />
         ))}
