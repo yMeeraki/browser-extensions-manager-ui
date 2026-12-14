@@ -18,7 +18,7 @@ export default function ExtensionCard({ extension }: ExtensionCardProps) {
           <img src={extension.logo} alt={extension.name} />
         </div>
         <div>
-          <h3>{extension.name}</h3>
+          <h2>{extension.name}</h2>
           <p>{extension.description}</p>
         </div>
       </div>

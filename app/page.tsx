@@ -1,4 +1,5 @@
 import ExtensionCard from "@/components/ExtensionCard";
+import FilterTabs from "@/components/FilterTabs";
 import ThemeToggle from "@/components/ThemeToggle";
 import data from "@/data/extensions.json";
 import Image from "next/image";
@@ -16,9 +17,12 @@ export default function Home() {
           />
           <ThemeToggle />
         </section>
-        <section>Extensions List All Active Inactive</section>
+        <section className="flex justify-between items-center">
+          <h1>Extensions List</h1>
+          <FilterTabs />
+        </section>
       </header>
-      <main className="grid grid-cols-3 gap-2.5">
+      <main className="grid grid-cols-3 gap-2.5 my-10 ">
         {data.map((extension) => (
           <ExtensionCard key={extension.id} extension={extension} />
         ))}
