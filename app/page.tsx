@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="container flex flex-col my-5 lg:my-10 justify-center items-center">
       <header className="w-full">
-        <section className="flex justify-between items-center border mb-20 p-5 rounded-2xl border-amber-200">
+        <section className="flex justify-between items-center border mb-5 lg:mb-20 p-5 rounded-2xl border-amber-200">
           <Image
             src="/images/logo.svg"
             alt="Extensions Manager logo"
