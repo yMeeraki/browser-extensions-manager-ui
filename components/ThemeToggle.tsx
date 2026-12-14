@@ -2,8 +2,8 @@ import Image from "next/image";
 
 export default function ThemeToggle() {
   return (
-    <div>
-      <button>
+    <>
+      <button className="p-2 rounded-2xl border border-amber-100">
         <Image
           src="/images/icon-sun.svg"
           alt="Sun Icon"
@@ -11,6 +11,6 @@ export default function ThemeToggle() {
           height={30}
         />
       </button>
-    </div>
+    </>
   );
 }
