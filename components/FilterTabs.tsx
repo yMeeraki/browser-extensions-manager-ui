@@ -1,18 +1,46 @@
+"use client";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+const tabs: { label: string; value: string }[] = [
+  { label: "All", value: "all" },
+  { label: "Active", value: "active" },
+  { label: "Inactive", value: "inactive" },
+];
+
 export default function FilterTabs() {
-  const tabs: { label: string; value: string }[] = [
-    { label: "All", value: "all" },
-    { label: "Active", value: "active" },
-    { label: "Inactive", value: "inactive" },
-  ];
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const { replace } = useRouter();
+
+  const currentFilter = searchParams.get("status") || "all";
+
+  function handleSelect(filter: string) {
+    const params = new URLSearchParams(searchParams);
+    if (filter !== "All") {
+      params.set("status", filter);
+    } else {
+      params.delete("status");
+    }
+    replace(`${pathname}?${params.toString()}`);
+  }
+
   return (
     <div className="flex gap-5">
       {tabs.map((tab) => {
-        return <button 
-        key={tab.value}
-        className="cursor-pointer px-4 py-1.5 bg-surface hover:bg-accent hover:text-selected active:bg-accent rounded-full border font-medium border-subtle "
-        >
+        const isSelected = currentFilter === tab.value;
+        return (
+          <button
+            key={tab.value}
+            onClick={(e) => {
+              handleSelect(tab.value);
+            }}
+            className="cursor-pointer px-4 py-1.5 bg-surface hover:bg-accent hover:text-selected active:bg-accent rounded-full border font-medium border-subtle "
+            defaultValue={searchParams.get("query")?.toString()}
+          >
             {tab.label}
-        </button>;
+          </button>
+        );
       })}
     </div>
   );

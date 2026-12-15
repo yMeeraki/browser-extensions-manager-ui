@@ -1,28 +1,68 @@
+import { Suspense } from "react";
 import ExtensionCard from "@/components/ExtensionCard";
 import FilterTabs from "@/components/FilterTabs";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import data from "@/data/extensions.json";
-import Image from "next/image";
 
-export default function Home() {
+export default function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string }>;
+}) {
   return (
-    <div className="container flex flex-col my-5 lg:my-10 justify-center items-center">
-      <header className="w-full ">
-        <section className="flex bg-surface justify-between items-center border mb-5 lg:mb-20 p-5 rounded-2xl border-subtle">
+    <div className="container my-5 flex flex-col items-center justify-center lg:my-10">
+      <header className="w-full">
+        <section className="mb-5 flex items-center justify-between rounded-2xl border border-subtle bg-surface p-5 lg:mb-20">
           <Logo />
           <ThemeToggle />
         </section>
-        <section className="flex flex-col gap-5 lg:flex-row justify-center lg:justify-between items-center">
+        <section className="flex flex-col items-center justify-center gap-5 lg:flex-row lg:justify-between">
           <h1 className="text-2xl font-bold">Extensions List</h1>
-          <FilterTabs />
+          <Suspense
+            fallback={
+              <div className="flex gap-5">
+                <div className="h-9 w-16 rounded-full bg-surface" />
+                <div className="h-9 w-20 rounded-full bg-surface" />
+                <div className="h-9 w-24 rounded-full bg-surface" />
+              </div>
+            }
+          >
+            <FilterTabs />
+          </Suspense>
         </section>
       </header>
-      <main className="grid lg:grid-cols-3 gap-4 lg:gap-2.5 mt-10 min-h-screen auto-rows-[minmax(200px,auto)]">
-        {data.map((extension) => (
-          <ExtensionCard key={extension.id} extension={extension} />
-        ))}
-      </main>
+
+      {/* Pass searchParams promise into a child inside Suspense */}
+      <Suspense
+        fallback={
+          <div className="mt-10 min-h-screen">Loading extensions...</div>
+        }
+      >
+        <ExtensionsGrid searchParams={searchParams} />
+      </Suspense>
     </div>
+  );
+}
+
+async function ExtensionsGrid({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string }>;
+}) {
+  const { status } = await searchParams;
+
+  const filteredExtensions = data.filter((extension) => {
+    if (status === "active") return extension.isActive;
+    if (status === "inactive") return !extension.isActive;
+    return true;
+  });
+
+  return (
+    <main className="mt-10 grid min-h-screen auto-rows-[minmax(200px,auto)] gap-4 lg:grid-cols-3 lg:gap-2.5">
+      {filteredExtensions.map((extension) => (
+        <ExtensionCard key={extension.id} extension={extension} />
+      ))}
+    </main>
   );
 }
