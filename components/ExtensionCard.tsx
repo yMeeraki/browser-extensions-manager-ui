@@ -33,7 +33,7 @@ export default function ExtensionCard({ extension }: ExtensionCardProps) {
         </div>
       </div>
       <div className="flex justify-between">
-        <button className="px-4 py-1.5 rounded-full  border-2 border-subtle hover:bg-surface hover:underline hover:underline-offset-2 hover:shadow-xl/30 cursor-pointer font-medium">
+        <button className="px-4 py-1.5 rounded-full bg-surface/50  border-2 border-subtle hover:bg-surface hover:underline hover:underline-offset-2 hover:shadow-xl/30 cursor-pointer font-medium">
           Remove
         </button>
         
