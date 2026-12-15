@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Browser Extension Manager UI
+
+A responsive, theme-aware **Browser Extension Manager** dashboard built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS v4**. Inspired by the Frontend Mentor challenge, this project focuses on URL-driven filter state, hydration-safe theme switching, and modular component architecture.
+
+## Live Demo & Challenge
+
+- **Live Demo:** `[https://browserextensions-manager.netlify.app/]`
+- **Challenge:** [Frontend Mentor - Browser Extension Manager UI](https://frontendmentor.io)
+
+## Key Features
+
+- **URL-Driven Status Filtering:** Filter extensions dynamically by **All**, **Active**, or **Inactive** using URL query parameters (`?status=active`, `?status=inactive`), keeping filtered views shareable, bookmarkable, and persistent across page reloads.
+- **Hydration-Safe Light & Dark Mode:** Integrated `next-themes` with a client `mounted` guard to eliminate server-client hydration mismatches while switching between crisp light gradients and high-contrast dark navy surfaces.
+- **Semantic Design Tokens:** Mapped custom HSL color variables directly into Tailwind CSS v4 (`@theme inline`) for consistent surface, border, and typography contrast across both themes.
+- **Interactive Extension Controls:** Toggle individual extension active states or remove extensions cleanly from the list.
+- **Responsive CSS Grid Layout:** Adapts smoothly from a single-column mobile layout to a balanced three-column desktop dashboard.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Theming:** `next-themes`
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── globals.css            # Tailwind v4 setup & HSL semantic color tokens
+│   ├── layout.tsx             # Root layout, SEO metadata & ThemeProvider
+│   └── page.tsx               # Server entry point with Suspense boundary
+├── components/
+│   ├── ExtensionCard.tsx      # Individual extension card, toggle switch & remove action
+│   ├── FilterTabs.tsx         # Client component syncing tabs with URL searchParams
+|   ├── Logo.tsx  
+│   └── ThemeToggle.tsx        # Hydration-safe light/dark mode switcher
+└── data/
+    └── extensions.json        # Structured JSON dataset of browser extensions
+```
 
 ## Getting Started
 
-First, run the development server:
+1. **Clone the repository:**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   git clone https://github.com
+   cd browser-extension-manager
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Install dependencies:**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Run the development server:**
 
-## Learn More
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. Open `http://localhost:3000` in your browser to view the application.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What I Learned
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Separating Server Components and Client Components cleanly in Next.js App Router while wrapping `useSearchParams()` inside `<Suspense>` boundaries for static prerendering compatibility.
+- Preventing React hydration mismatches when rendering theme-dependent SVG icons on initial page load.
+- Structuring scalable CSS custom properties in Tailwind CSS v4 using `@custom-variant dark` and `@theme inline`.

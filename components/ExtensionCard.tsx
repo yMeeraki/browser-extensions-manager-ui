@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Toggle from "@/components/Toggle";
 
 interface Extension {
   id: number;
