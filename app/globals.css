@@ -5,7 +5,7 @@
   --background: linear-gradient(180deg, #ebf2fc 0%, #eef8f9 100%);
   --surface: hsl(200, 60%, 99%); /* Neutral 0 */
   --surface-hover: hsl(0, 0%, 93%); /* Neutral 100 */
-  --border-subtle: hsl(217, 61%, 90%); /* Neutral 200 */
+  --subtle: hsl(217, 61%, 90%); /* Neutral 200 */
 
   /* Text Colors (Light Mode) */
   --foreground: hsl(227, 75%, 14%); /* Neutral 900 */
