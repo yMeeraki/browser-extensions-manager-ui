@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   /* Page Gradient & Semantic Surfaces (Light Mode) */
   --background: linear-gradient(180deg, #ebf2fc 0%, #eef8f9 100%);
