@@ -16,7 +16,7 @@ interface ExtensionCardProps {
 }
 
 export default function ExtensionCard({ extension }: ExtensionCardProps) {
-  const [isActive, setIsActive] = useState(true);
+  const [isActive, setIsActive] = useState(extension.isActive);
   return (
     <section className="bg-surface hover:bg-surface-hover flex flex-col w-full max-w-lg justify-between rounded-2xl border-2 border-subtle p-3 m-0">
       <div className="flex gap-5">
@@ -38,7 +38,7 @@ export default function ExtensionCard({ extension }: ExtensionCardProps) {
         </button>
         
           <Toggle
-            checked={extension.isActive}
+            checked={isActive}
             onChange={setIsActive}
             label="Toggle active status"
           />
