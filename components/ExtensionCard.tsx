@@ -38,7 +38,7 @@ export default function ExtensionCard({ extension }: ExtensionCardProps) {
         </button>
         
           <Toggle
-            checked={isActive}
+            checked={extension.isActive}
             onChange={setIsActive}
             label="Toggle active status"
           />
