@@ -36,13 +36,24 @@ export default function ExtensionCard({ extension }: ExtensionCardProps) {
         <button className="px-4 py-1.5 rounded-full bg-surface/50  border-2 border-subtle hover:bg-surface hover:underline hover:underline-offset-2 hover:shadow-xl/30 cursor-pointer font-medium">
           Remove
         </button>
-        
-          <Toggle
-            checked={isActive}
-            onChange={setIsActive}
-            label="Toggle active status"
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={isActive}
+          aria-label={"Toggle switch"}
+          onClick={() => setIsActive(!isActive)}
+          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 ${
+            isActive ? "bg-accent" : "bg-neutral-300 dark:bg-neutral-600"
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+              isActive ? "translate-x-5" : "translate-x-0"
+            }`}
           />
-        
+        </button>
       </div>
     </section>
   );

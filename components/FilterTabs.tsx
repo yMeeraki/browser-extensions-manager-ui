@@ -35,7 +35,7 @@ export default function FilterTabs() {
             onClick={(e) => {
               handleSelect(tab.value);
             }}
-            className="cursor-pointer px-4 py-1.5 bg-surface hover:bg-accent hover:text-selected active:bg-accent rounded-full border font-medium border-subtle "
+            className={`cursor-pointer px-4 py-1.5 hover:bg-accent/50 active:bg-accent rounded-full border font-medium border-subtle ${isSelected ? "bg-accent text-selected" : "bg-surface"}`}
             defaultValue={searchParams.get("query")?.toString()}
           >
             {tab.label}
