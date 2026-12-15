@@ -27,22 +27,20 @@
   --font-sans: var(--font-noto-sans), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Page Gradient & Semantic Surfaces (Dark Mode) */
-    --background: linear-gradient(180deg, #040918 0%, #091540 100%);
-    --surface: hsl(226, 25%, 17%); /* Neutral 800 */
-    --surface-hover: hsl(225, 23%, 24%); /* Neutral 700 */
-    --subtle: hsl(225, 23%, 24%); /* Neutral 700 */
+.dark {
+  /* Page Gradient & Semantic Surfaces (Dark Mode) */
+  --background: linear-gradient(180deg, #040918 0%, #091540 100%);
+  --surface: hsl(226, 25%, 17%); /* Neutral 800 */
+  --surface-hover: hsl(225, 23%, 24%); /* Neutral 700 */
+  --subtle: hsl(225, 23%, 24%); /* Neutral 700 */
 
-    /* Text Colors (Dark Mode) */
-    --foreground: hsl(200, 60%, 99%); /* Neutral 0 */
-    --muted-foreground: hsl(0, 0%, 78%); /* Neutral 300 */
-    --selected-text: hsl(227, 75%, 14%);
+  /* Text Colors (Dark Mode) */
+  --foreground: hsl(200, 60%, 99%); /* Neutral 0 */
+  --muted-foreground: hsl(0, 0%, 78%); /* Neutral 300 */
+  --selected-text: hsl(227, 75%, 14%);
 
-    /* Brand Accent (Red) */
-    --accent: hsl(3, 86%, 64%); /* Red 400 */
-  }
+  /* Brand Accent (Red) */
+  --accent: hsl(3, 86%, 64%); /* Red 400 */
 }
 
 body {
