@@ -1,44 +1,40 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 
 export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <button
+        aria-label="Toggle theme"
+        className="p-3 rounded-xl bg-surface border border-border-subtle"
+      >
+        <div className="size-5" />
+      </button>
+    );
+  }
+
+  const isDark = resolvedTheme === "dark";
 
   return (
     <button
-      className="p-3 cursor-pointer rounded-lg bg-subtle shrink-0"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      aria-label="Toggle theme"
+      className="p-3 cursor-pointer rounded-xl bg-surface hover:bg-surface-hover border border-subtle"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       <img
         className="size-full object-contain"
-        src={
-          theme === "dark" ? "/images/icon-sun.svg" : "/images/icon-moon.svg"
-        }
-        alt={theme === "dark" ? "Sun Icon" : "Moon Icon"}
+        src={isDark ? "/images/icon-sun.svg" : "/images/icon-moon.svg"}
+        alt={isDark ? "Sun Icon" : "Moon Icon"}
       />
     </button>
   );
 }
-
-// "use client"
-
-//
-// import { useState } from "react";
-
-// export default function ThemeToggle() {
-//   const [toggle, setToggle] = useState(true)
-
-//   return (
-//     <>
-//       <button className="p-2 rounded-2xl bg-subtle">
-//         <Image
-//           src="/images/icon-sun.svg"
-//           alt="Sun Icon"
-//           width={30}
-//           height={30}
-//         />
-//       </button>
-//     </>
-//   );
-// }
