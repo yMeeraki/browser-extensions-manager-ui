@@ -18,7 +18,7 @@ export default function Home({
           <ThemeToggle />
         </section>
         <section className="flex flex-col items-center justify-center gap-5 lg:flex-row lg:justify-between">
-          <h1 className="text-2xl font-bold">Extensions List</h1>
+          <h1 className="text-4xl font-bold">Extensions List</h1>
           <Suspense
             fallback={
               <div className="flex gap-5">
